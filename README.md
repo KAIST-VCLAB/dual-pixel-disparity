@@ -85,14 +85,14 @@ docker build -t sfbd:v0 ./env
 
 Set the path as shell variable for starting the docker container. See the data directory structure in the [Prepare dataset](#dataset) section.
 
-Note that `$(pwd)` automatically get current directory and you have to put **your dataset directory** to `where/your/data/dir/root`.
+Note that `$(pwd)` automatically gets the current directory and you have to put **your dataset directory** to `where/your/data/dir/root`.
 
 ```shell
 THIS_REPOSITORY_PATH="$(pwd)"
 DATA_DIR_ROOT="/where/your/data/dir/root"
 ```
 
-Start the docker container. You may modify some options (e.g. `--name` for container name (2nd line), `--gpu` for gpu index (3rd line), additional `-v` option for mount volume (4th line)).
+Start the docker container. You may modify some options (e.g. `--name` for container name (2nd line), `--gpus` for GPU index (3rd line), additional `-v` option for mount volume (4th line)).
 
 ```shell
 docker run -ti \
@@ -134,7 +134,7 @@ chmod +x env/install_conda_cuda.sh && ./env/install_conda_cuda.sh
 
 ### Option 3. CPU-only</summary>
 
-(**NB: This is extremely slow**) In case of CUDA-enabled GPU is not available, you can use the CPU-only version. In this case, you need an environment similar to [Option 2](#option-2-non-docker--cuda), but without CUDA support.
+(**NB: This is extremely slow**) In case a CUDA-enabled GPU is not available, you can use the CPU-only version. In this case, you need an environment similar to [Option 2](#option-2-non-docker--cuda), but without CUDA support.
 
 And run the following commands. ***This will create the NEW conda environment named `sfbd`***.
 
@@ -159,7 +159,7 @@ See `demo.py` for details and input arguments and `demo_all.sh` for examples.
 
 ### Using own data
 
-you can use the class `DPDataset` (i.e., `-data_name DPDataset`) or create your own class inheriting the `DPDataset` class. See `dpdataset.py` for more detail.
+You can use the class `DPDataset` (i.e., `-data_name DPDataset`) or create your own class inheriting the `DPDataset` class. See `dpdataset.py` for more detail.
 
 </br>
 
