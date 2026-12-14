@@ -91,7 +91,7 @@ def main(args):
         if args.save_disp:
             cv2.imwrite(f'{result_dir}/disp/{stem}.exr', disp)
         
-        # ================ evauation ================
+        # ================ evaluation ================
         quant_eval = {}
         quant_eval['name'] = stem
         if gt is None:
